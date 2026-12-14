@@ -4,7 +4,7 @@ Aplicativo de treino focado em **perda de peso e recomposição corporal**, com 
 
 > *"O mais importante é cuidar de você em primeiro lugar."*
 
-🔗 **Acesse o app:** https://varsantos.github.io/evolucaofit/
+🔗 **Acesse o app:** [https://varsantos.github.io/evolucaofit/](https://varsantos.github.io/App_de_treinos_evolution_pro/)
 
 ---
 
