@@ -74,10 +74,14 @@
         }
         .splash-frase span { color: #34d399; }
         .splash-nome {
-            color: #71717a; font-size: 12px; font-weight: 700; letter-spacing: .2em;
-            text-transform: uppercase; opacity: 0;
-            animation: fraseSobe .8s ease-out 1.6s forwards;
+            display: inline-flex; align-items: center; gap: 8px;
+            color: #a1a1aa; font-size: 13px; font-weight: 600; text-decoration: none;
+            padding: 8px 14px; border-radius: 999px;
+            background: rgba(255,255,255,.04); border: 1px solid #27272a;
+            opacity: 0; animation: fraseSobe .8s ease-out 1.6s forwards;
         }
+        .splash-nome svg { width: 16px; height: 16px; color: #34d399; }
+        .splash-nome strong { color: #f4f4f5; font-weight: 800; }
         @keyframes logoEntra { from { transform: scale(.3) rotate(-15deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
         @keyframes logoPulsa { 0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.45); } 50% { box-shadow: 0 0 40px 8px rgba(16,185,129,.25); } }
         @keyframes raioDesenha { to { stroke-dashoffset: 0; } }
@@ -92,8 +96,11 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
             </svg>
         </div>
-        <p class="splash-frase">O mais importante é <span>cuidar de você</span></p>
-        <p class="splash-nome">EvoluçãoFit Pro</p>
+        <p class="splash-frase">O mais importante é <span>cuidar de você</span> em primeiro lugar</p>
+        <a class="splash-nome" href="https://www.instagram.com/varsantos/" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+            <span>criado por <strong>@varsantos</strong></span>
+        </a>
     </div>
     <script>
         function fecharSplash() {
@@ -181,34 +188,7 @@
              ----------------------------------------------------------------- -->
         <section id="view-train" class="space-y-4">
             <!-- Seletor Rápido Treino A, B e C -->
-            <div class="grid grid-cols-3 gap-2">
-                <button type="button" id="split-btn-A" onclick="selectSplit('A')" class="rounded-2xl p-3 border text-left transition">
-                    <div class="flex items-center justify-between gap-1">
-                        <span class="text-sm font-black">Treino A</span>
-                        <span id="badge-today-A" class="hidden text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-500 text-zinc-950">HOJE</span>
-                    </div>
-                    <p id="split-sub-A" class="text-[11px] opacity-80 truncate mt-0.5">Empurrar + Core + Cardio</p>
-                    <p id="split-days-A" class="text-[10px] opacity-60 mt-1 font-mono">Seg • Qui</p>
-                </button>
-
-                <button type="button" id="split-btn-B" onclick="selectSplit('B')" class="rounded-2xl p-3 border text-left transition">
-                    <div class="flex items-center justify-between gap-1">
-                        <span class="text-sm font-black">Treino B</span>
-                        <span id="badge-today-B" class="hidden text-[9px] font-black px-1.5 py-0.5 rounded bg-sky-400 text-zinc-950">HOJE</span>
-                    </div>
-                    <p id="split-sub-B" class="text-[11px] opacity-80 truncate mt-0.5">Puxar + Core + Cardio</p>
-                    <p id="split-days-B" class="text-[10px] opacity-60 mt-1 font-mono">Ter • Sex</p>
-                </button>
-
-                <button type="button" id="split-btn-C" onclick="selectSplit('C')" class="rounded-2xl p-3 border text-left transition">
-                    <div class="flex items-center justify-between gap-1">
-                        <span class="text-sm font-black">Treino C</span>
-                        <span id="badge-today-C" class="hidden text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-400 text-zinc-950">HOJE</span>
-                    </div>
-                    <p id="split-sub-C" class="text-[11px] opacity-80 truncate mt-0.5">Inferiores + Cardio</p>
-                    <p id="split-days-C" class="text-[10px] opacity-60 mt-1 font-mono">Qua • Sáb</p>
-                </button>
-            </div>
+            <div id="split-selector" class="flex gap-2 overflow-x-auto pb-1"></div>
 
             <!-- Barra de Progresso do Treino Atual -->
             <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-2.5">
@@ -245,8 +225,8 @@
             <!-- Dias da Semana por Divisão (Dom em vermelho) -->
             <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-3.5">
                 <div>
-                    <h2 class="text-base font-black text-white">Dias da Semana (Treinos A, B e C)</h2>
-                    <p class="text-xs text-zinc-400">Vincule cada dia da semana e o foco muscular de cada divisão.</p>
+                    <h2 class="text-base font-black text-white">Treinos e Dias da Semana</h2>
+                    <p class="text-xs text-zinc-400">Crie até 6 treinos (A a F), defina o foco e os dias de cada um.</p>
                 </div>
                 <div id="setup-days-list" class="space-y-2.5"></div>
             </div>
@@ -279,9 +259,6 @@
                         <div>
                             <label class="block text-[11px] font-bold text-zinc-400 mb-1">2. Divisão do Treino</label>
                             <select id="form-ex-split" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm font-bold text-emerald-400 focus:outline-none focus:border-emerald-500">
-                                <option value="A">Treino A</option>
-                                <option value="B">Treino B</option>
-                                <option value="C">Treino C</option>
                             </select>
                         </div>
                     </div>
@@ -453,11 +430,7 @@
                     </div>
                     <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5"></div>
                     <div class="mt-2.5 pt-2 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-[10px] text-zinc-400">
-                        <div class="flex items-center gap-3">
-                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Treino A</span>
-                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400 inline-block"></span> Treino B</span>
-                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> Treino C</span>
-                        </div>
+                        <div id="calendar-legend" class="flex flex-wrap items-center gap-3"></div>
                         <button type="button" id="btn-clear-selected-day" onclick="resetChartToMonthView()" class="hidden text-emerald-400 font-bold underline">Ver Mês Completo</button>
                     </div>
                 </div>
@@ -467,7 +440,7 @@
             <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-3">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                        <h2 id="chart-title" class="text-base font-black text-white">Evolução no Mês (Treinos A, B e C)</h2>
+                        <h2 id="chart-title" class="text-base font-black text-white">Evolução no Mês</h2>
                         <p id="chart-subtitle" class="text-xs text-zinc-400">Volume total (kg) ao longo do mês. Toque em um dia para comparar.</p>
                     </div>
                     <button type="button" id="btn-back-month-chart" onclick="resetChartToMonthView()" class="hidden px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-extrabold text-emerald-400 shrink-0">
@@ -476,17 +449,7 @@
                 </div>
 
                 <!-- Legenda 3 Linhas -->
-                <div class="flex flex-wrap items-center gap-3 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-[11px] font-extrabold">
-                    <span class="flex items-center gap-1.5 text-emerald-400">
-                        <span class="w-3 h-1.5 rounded-full bg-[#10b981] inline-block"></span> Treino A
-                    </span>
-                    <span class="flex items-center gap-1.5 text-sky-400">
-                        <span class="w-3 h-1.5 rounded-full bg-[#38bdf8] inline-block"></span> Treino B
-                    </span>
-                    <span class="flex items-center gap-1.5 text-amber-400">
-                        <span class="w-3 h-1.5 rounded-full bg-[#f59e0b] inline-block"></span> Treino C
-                    </span>
-                </div>
+                <div id="chart-legend" class="flex flex-wrap items-center gap-3 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-[11px] font-extrabold"></div>
 
                 <div id="svg-chart-box" class="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 overflow-hidden"></div>
                 <div id="chart-day-comparison-card" class="hidden bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs space-y-2"></div>
@@ -572,10 +535,7 @@
                     <div>
                         <label class="block text-[11px] font-bold text-zinc-400 mb-1">Divisão do Treino</label>
                         <select id="edit-ex-split" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm font-bold text-emerald-400 focus:outline-none focus:border-emerald-500">
-                            <option value="A">Treino A</option>
-                            <option value="B">Treino B</option>
-                            <option value="C">Treino C</option>
-                        </select>
+                            </select>
                     </div>
                 </div>
 
@@ -892,6 +852,84 @@
                 ]
             };
 
+
+            // ===== TREINOS DINÂMICOS (A, B, C, D... até 10) =====
+            const SPLIT_COLORS = ["#10b981", "#38bdf8", "#f59e0b", "#a78bfa", "#fb7185", "#a3e635", "#fb923c", "#e879f9", "#2dd4bf", "#818cf8"];
+            const MAX_SPLITS = 6;
+            const ALL_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+            let pendingRemoveSplit = null;
+
+            function getSplitKeys() {
+                return Object.keys((appState && appState.splits) || {}).sort();
+            }
+            // Inclui treinos já excluídos que ainda aparecem no histórico
+            function getAllSplitKeys() {
+                const fromSessions = ((appState && appState.sessions) || []).map(s => s.split).filter(Boolean);
+                return [...new Set([...getSplitKeys(), ...fromSessions])].sort();
+            }
+            function splitColor(sp) {
+                const idx = ALL_LETTERS.indexOf(sp);
+                return idx >= 0 ? SPLIT_COLORS[idx % SPLIT_COLORS.length] : "#a1a1aa";
+            }
+            function isValidSplitKey(v) {
+                return /^[A-Z]$/.test(String(v || "").toUpperCase());
+            }
+            function escapeHtml(txt) {
+                return String(txt == null ? "" : txt)
+                    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            }
+            function populateSplitSelects() {
+                ["form-ex-split", "edit-ex-split"].forEach(id => {
+                    const sel = document.getElementById(id);
+                    if (!sel) return;
+                    const prev = sel.value;
+                    sel.innerHTML = getSplitKeys().map(sp => `<option value="${sp}">Treino ${sp}</option>`).join("");
+                    if (appState.splits[prev]) sel.value = prev;
+                });
+            }
+
+            window.addNewSplit = function () {
+                const keys = getSplitKeys();
+                if (keys.length >= MAX_SPLITS) {
+                    showToast(`Limite de ${MAX_SPLITS} treinos atingido.`, "amber");
+                    return;
+                }
+                const letter = ALL_LETTERS.find(l => !appState.splits[l]);
+                appState.splits[letter] = { label: "Novo treino — toque para definir o foco", days: [] };
+                saveStorage();
+                renderSetupView();
+                const formSel = document.getElementById("form-ex-split");
+                if (formSel) formSel.value = letter;
+                showToast(`Treino ${letter} criado! Defina o foco, os dias e adicione exercícios.`, "emerald");
+            };
+
+            window.requestRemoveSplit = function (sp) {
+                if (getSplitKeys().length <= 1) {
+                    showToast("É preciso ter pelo menos 1 treino.", "amber");
+                    return;
+                }
+                if (pendingRemoveSplit !== sp) {
+                    pendingRemoveSplit = sp;
+                    renderSetupView();
+                    return;
+                }
+                pendingRemoveSplit = null;
+                appState.exercises.filter(e => e.split === sp).forEach(e => { delete draftExercises[e.id]; });
+                appState.exercises = appState.exercises.filter(e => e.split !== sp);
+                delete appState.splits[sp];
+                if (currentSplit === sp) currentSplit = getSplitKeys()[0];
+                saveStorage();
+                syncDateAndScheduledSplit(false);
+                renderSetupView();
+                renderTrainView();
+                showToast(`Treino ${sp} excluído (o histórico dele foi mantido).`, "amber");
+            };
+
+            window.cancelRemoveSplit = function () {
+                pendingRemoveSplit = null;
+                renderSetupView();
+            };
+
             let appState = null;
             let currentSplit = "A";
             let draftExercises = {}; // Musculação: { weight, rir, done } | Cardio: { duration, effort, done }
@@ -1047,12 +1085,9 @@
                 });
 
                 let scheduledToday = null;
-                ["A", "B", "C"].forEach(sp => {
-                    const badge = document.getElementById(`badge-today-${sp}`);
+                getSplitKeys().forEach(sp => {
                     const days = appState.splits[sp]?.days || [];
-                    const isToday = days.includes(weekday);
-                    if (badge) badge.classList.toggle("hidden", !isToday);
-                    if (isToday && !scheduledToday) scheduledToday = sp;
+                    if (days.includes(weekday) && !scheduledToday) scheduledToday = sp;
                 });
 
                 const infoEl = document.getElementById("header-date-info");
@@ -1243,26 +1278,39 @@
             }
 
             function renderTrainView() {
-                ["A", "B", "C"].forEach(sp => {
-                    const btn = document.getElementById(`split-btn-${sp}`);
-                    const sub = document.getElementById(`split-sub-${sp}`);
-                    const daysEl = document.getElementById(`split-days-${sp}`);
-                    if (!btn) return;
-
-                    const info = appState.splits[sp];
-                    if (sub) sub.textContent = info.label;
-                    if (daysEl) {
+                const splitKeys = getSplitKeys();
+                if (!appState.splits[currentSplit]) currentSplit = splitKeys[0];
+                const todayWeekday = new Date().getDay();
+                const selector = document.getElementById("split-selector");
+                if (selector) {
+                    selector.innerHTML = splitKeys.map(sp => {
+                        const info = appState.splits[sp];
+                        const col = splitColor(sp);
+                        const active = sp === currentSplit;
+                        const isToday = (info.days || []).includes(todayWeekday);
                         const dLabels = (info.days || [])
                             .map(id => DAYS_MON_FIRST.find(item => item.id === id)?.short)
                             .filter(Boolean)
                             .join(" • ");
-                        daysEl.textContent = dLabels || "Sem dia fixo";
-                    }
-
-                    btn.className = sp === currentSplit
-                        ? "rounded-2xl p-3 border text-left transition bg-zinc-900 border-emerald-500 text-white shadow-lg shadow-emerald-500/10"
-                        : "rounded-2xl p-3 border text-left transition bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700";
-                });
+                        const widthCls = splitKeys.length <= 3 ? "flex-1 min-w-0" : "w-[31%] shrink-0";
+                        const stateCls = active
+                            ? "bg-zinc-900 text-white shadow-lg"
+                            : "bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700";
+                        const styleAttr = active ? `style="border-color:${col}"` : "";
+                        return `
+                            <button type="button" onclick="selectSplit('${sp}')" ${styleAttr} class="${widthCls} rounded-2xl p-3 border text-left transition ${stateCls}">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-sm font-black">Treino ${sp}</span>
+                                    ${isToday ? `<span class="text-[9px] font-black px-1.5 py-0.5 rounded text-zinc-950" style="background:${col}">HOJE</span>` : ""}
+                                </div>
+                                <p class="text-[11px] opacity-80 truncate mt-0.5">${escapeHtml(info.label)}</p>
+                                <p class="text-[10px] opacity-60 mt-1 font-mono">${dLabels || "Sem dia fixo"}</p>
+                            </button>
+                        `;
+                    }).join("");
+                    const activeBtn = selector.querySelector(`[onclick="selectSplit('${currentSplit}')"]`);
+                    if (activeBtn && splitKeys.length > 3) activeBtn.scrollIntoView({ block: "nearest", inline: "nearest" });
+                }
 
                 const titleEl = document.getElementById("train-current-title");
                 if (titleEl) {
@@ -1807,8 +1855,10 @@
                 const daysContainer = document.getElementById("setup-days-list");
                 if (daysContainer) {
                     daysContainer.innerHTML = "";
-                    ["A", "B", "C"].forEach(sp => {
+                    getSplitKeys().forEach(sp => {
                         const info = appState.splits[sp];
+                        const col = splitColor(sp);
+                        const exCount = appState.exercises.filter(e => e.split === sp).length;
                         const row = document.createElement("div");
                         row.className = "bg-zinc-950 border border-zinc-800 rounded-xl p-3 space-y-2";
 
@@ -1825,23 +1875,50 @@
                             return `<button type="button" onclick="toggleSplitDay('${sp}', ${d.id})" class="${btnClass}">${d.short}</button>`;
                         }).join("");
 
+                        const confirming = pendingRemoveSplit === sp;
                         row.innerHTML = `
                             <div class="flex items-center gap-2">
-                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-black">Treino ${sp}</span>
-                                <input type="text" value="${info.label}" onchange="updateSplitLabel('${sp}', this.value)" class="flex-1 bg-transparent border-b border-zinc-800 focus:border-emerald-500 text-xs font-bold text-white py-0.5 focus:outline-none">
+                                <span class="px-2 py-0.5 rounded-md border text-xs font-black shrink-0" style="color:${col}; border-color:${col}55; background:${col}22">Treino ${sp}</span>
+                                <input type="text" value="${escapeHtml(info.label)}" onchange="updateSplitLabel('${sp}', this.value)" class="flex-1 min-w-0 bg-transparent border-b border-zinc-800 focus:border-emerald-500 text-xs font-bold text-white py-0.5 focus:outline-none">
+                                <button type="button" onclick="requestRemoveSplit('${sp}')" title="Excluir treino" class="w-7 h-7 shrink-0 rounded-lg bg-zinc-900 hover:bg-rose-500/20 text-zinc-500 hover:text-rose-400 border border-zinc-800 text-xs font-bold flex items-center justify-center">🗑</button>
                             </div>
                             <div class="flex flex-wrap gap-1.5">${dayButtons}</div>
+                            ${confirming ? `
+                                <div class="bg-rose-950/50 border border-rose-500/50 rounded-xl p-2.5 space-y-2">
+                                    <p class="text-[11px] font-bold text-rose-200">Excluir o Treino ${sp}${exCount > 0 ? ` e os ${exCount} exercício(s) dele` : ""}? O histórico de treinos já feitos continua salvo.</p>
+                                    <div class="flex gap-2">
+                                        <button type="button" onclick="requestRemoveSplit('${sp}')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-black">Sim, excluir</button>
+                                        <button type="button" onclick="cancelRemoveSplit()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-bold">Cancelar</button>
+                                    </div>
+                                </div>
+                            ` : ""}
                         `;
                         daysContainer.appendChild(row);
                     });
+
+                    const totalSplits = getSplitKeys().length;
+                    const addBtn = document.createElement("button");
+                    addBtn.type = "button";
+                    addBtn.onclick = () => addNewSplit();
+                    if (totalSplits >= MAX_SPLITS) {
+                        addBtn.className = "w-full py-2.5 rounded-xl border border-dashed border-zinc-800 text-zinc-600 text-xs font-extrabold cursor-not-allowed";
+                        addBtn.textContent = `Limite de ${MAX_SPLITS} treinos atingido`;
+                        addBtn.disabled = true;
+                    } else {
+                        const nextLetter = ALL_LETTERS.find(l => !appState.splits[l]);
+                        addBtn.className = "w-full py-2.5 rounded-xl border border-dashed border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-xs font-extrabold transition";
+                        addBtn.textContent = `+ Criar novo treino (Treino ${nextLetter})`;
+                    }
+                    daysContainer.appendChild(addBtn);
                 }
 
+                populateSplitSelects();
                 renderGroupSuggestions();
 
                 const groupedEl = document.getElementById("setup-exercises-grouped");
                 if (groupedEl) {
                     groupedEl.innerHTML = "";
-                    ["A", "B", "C"].forEach(sp => {
+                    getSplitKeys().forEach(sp => {
                         const list = appState.exercises.filter(e => e.split === sp);
                         const box = document.createElement("div");
                         box.className = "bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-2.5";
@@ -1884,7 +1961,7 @@
 
                         box.innerHTML = `
                             <div class="flex items-center justify-between">
-                                <h3 class="text-sm font-black text-white">Treino ${sp} <span class="text-xs font-normal text-zinc-400">(${appState.splits[sp].label})</span></h3>
+                                <h3 class="text-sm font-black text-white">Treino ${sp} <span class="text-xs font-normal text-zinc-400">(${escapeHtml(appState.splits[sp].label)})</span></h3>
                                 <span class="text-xs font-bold text-zinc-400">${list.length} itens</span>
                             </div>
                             <div class="space-y-2">${listHTML}</div>
@@ -1927,7 +2004,8 @@
 
                 document.getElementById("edit-ex-id").value = ex.id;
                 document.getElementById("edit-ex-group").value = ex.type === "cardio" ? "Cardio" : (ex.group || "Peito");
-                document.getElementById("edit-ex-split").value = ex.split || "A";
+                populateSplitSelects();
+                document.getElementById("edit-ex-split").value = appState.splits[ex.split] ? ex.split : getSplitKeys()[0];
                 document.getElementById("edit-ex-name").value = ex.name || "";
 
                 document.getElementById("edit-ex-sets").value = ex.sets || 3;
@@ -2320,7 +2398,7 @@
 
             function sanitizeImportedExercise(rawEx, idx) {
                 if (!rawEx || typeof rawEx !== "object" || !rawEx.name) return null;
-                const split = ["A", "B", "C"].includes(String(rawEx.split).toUpperCase())
+                const split = isValidSplitKey(rawEx.split)
                     ? String(rawEx.split).toUpperCase()
                     : "A";
                 const isCardio = rawEx.type === "cardio" || rawEx.group === "Cardio";
@@ -2355,7 +2433,7 @@
                 const d = new Date(rawSess.date);
                 if (isNaN(d.getTime())) return null;
 
-                const split = ["A", "B", "C"].includes(String(rawSess.split).toUpperCase())
+                const split = isValidSplitKey(rawSess.split)
                     ? String(rawSess.split).toUpperCase()
                     : "A";
                 const items = Array.isArray(rawSess.items) ? rawSess.items : [];
@@ -2415,20 +2493,24 @@
                 let importedSessCount = 0;
 
                 if (mode === "replace") {
-                    const nextSplits = {
-                        A: {
-                            label: parsed.splits?.A?.label || appState.splits.A.label,
-                            days: Array.isArray(parsed.splits?.A?.days) ? parsed.splits.A.days : appState.splits.A.days
-                        },
-                        B: {
-                            label: parsed.splits?.B?.label || appState.splits.B.label,
-                            days: Array.isArray(parsed.splits?.B?.days) ? parsed.splits.B.days : appState.splits.B.days
-                        },
-                        C: {
-                            label: parsed.splits?.C?.label || appState.splits.C.label,
-                            days: Array.isArray(parsed.splits?.C?.days) ? parsed.splits.C.days : appState.splits.C.days
-                        }
-                    };
+                    const nextSplits = {};
+                    if (parsed.splits && typeof parsed.splits === "object") {
+                        Object.keys(parsed.splits).forEach(k => {
+                            const K = String(k).toUpperCase();
+                            if (!isValidSplitKey(K)) return;
+                            const raw = parsed.splits[k] || {};
+                            nextSplits[K] = {
+                                label: raw.label || `Treino ${K}`,
+                                days: Array.isArray(raw.days) ? raw.days : []
+                            };
+                        });
+                    }
+                    validExercises.forEach(ex => {
+                        if (!nextSplits[ex.split]) nextSplits[ex.split] = { label: `Treino ${ex.split}`, days: [] };
+                    });
+                    if (Object.keys(nextSplits).length === 0) {
+                        Object.assign(nextSplits, JSON.parse(JSON.stringify(appState.splits)));
+                    }
 
                     appState = {
                         splits: nextSplits,
@@ -2439,6 +2521,20 @@
                     importedSessCount = validSessions.length;
                     draftExercises = {};
                 } else {
+                    // Cria no app os treinos do backup que ainda não existem (ex.: D, E...)
+                    if (parsed.splits && typeof parsed.splits === "object") {
+                        Object.keys(parsed.splits).forEach(k => {
+                            const K = String(k).toUpperCase();
+                            if (isValidSplitKey(K) && !appState.splits[K]) {
+                                const raw = parsed.splits[k] || {};
+                                appState.splits[K] = { label: raw.label || `Treino ${K}`, days: Array.isArray(raw.days) ? raw.days : [] };
+                            }
+                        });
+                    }
+                    validExercises.forEach(ex => {
+                        if (!appState.splits[ex.split]) appState.splits[ex.split] = { label: `Treino ${ex.split}`, days: [] };
+                    });
+
                     // Modo Mesclar: adiciona exercícios novos sem duplicar nome+divisão e sessões sem duplicar ID/data+divisão
                     validExercises.forEach((impEx, i) => {
                         const alreadyExists = appState.exercises.some(
@@ -2530,11 +2626,10 @@
                 const compCard = document.getElementById("chart-day-comparison-card");
                 if (!box) return;
 
-                const SERIES_STYLES = {
-                    A: { color: "#10b981", label: "Treino A", text: "text-emerald-400" },
-                    B: { color: "#38bdf8", label: "Treino B", text: "text-sky-400" },
-                    C: { color: "#f59e0b", label: "Treino C", text: "text-amber-400" }
-                };
+                const SERIES_STYLES = {};
+                getAllSplitKeys().forEach(sp => {
+                    SERIES_STYLES[sp] = { color: splitColor(sp), label: `Treino ${sp}` };
+                });
 
                 const monthPrefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
                 const monthSessions = appState.sessions
@@ -2572,7 +2667,7 @@
 
                     const focusSession = daySessions[daySessions.length - 1];
                     const focusSplit = focusSession.split;
-                    const focusStyle = SERIES_STYLES[focusSplit] || SERIES_STYLES.A;
+                    const focusStyle = SERIES_STYLES[focusSplit] || { color: splitColor(focusSplit), label: `Treino ${focusSplit}` };
 
                     const prevSession = appState.sessions
                         .filter(s => s.split === focusSplit && new Date(s.date) < new Date(focusSession.date))
@@ -2586,7 +2681,7 @@
 
                     const allVals = [focusSession.totalVolume];
                     if (prevSession) allVals.push(prevSession.totalVolume);
-                    ["A", "B", "C"].forEach(sp => {
+                    getAllSplitKeys().forEach(sp => {
                         const lastSp = appState.sessions
                             .filter(s => s.split === sp && new Date(s.date) <= new Date(focusSession.date))
                             .sort((a, b) => new Date(b.date) - new Date(a.date))[0];
@@ -2612,7 +2707,7 @@
                     }
 
                     let seriesLines = "";
-                    ["A", "B", "C"].forEach(sp => {
+                    getAllSplitKeys().forEach(sp => {
                         const st = SERIES_STYLES[sp];
                         const isFocus = sp === focusSplit;
                         const listSp = appState.sessions
@@ -2663,7 +2758,7 @@
                         if (!prevSession) {
                             compCard.innerHTML = `
                                 <div class="flex items-center justify-between">
-                                    <span class="font-extrabold ${focusStyle.text}">${focusStyle.label} em ${sd}/${sm}</span>
+                                    <span class="font-extrabold" style="color:${focusStyle.color}">${focusStyle.label} em ${sd}/${sm}</span>
                                     <span class="font-black text-white">${Math.round(focusSession.totalVolume)} kg${currCardio > 0 ? ` • ${currCardio}m Cardio` : ""}</span>
                                 </div>
                                 <p class="text-zinc-400">Primeiro registro de ${focusStyle.label}. Quando você repetir este treino, compararemos a evolução.</p>
@@ -2678,7 +2773,7 @@
 
                             compCard.innerHTML = `
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="font-extrabold ${focusStyle.text}">${focusStyle.label}: ${sd}/${sm} vs ${prevFormatted}</span>
+                                    <span class="font-extrabold" style="color:${focusStyle.color}">${focusStyle.label}: ${sd}/${sm} vs ${prevFormatted}</span>
                                     <span class="font-black ${toneClass}">${deltaKg > 0 ? "+" : ""}${Math.round(deltaKg)} kg (${deltaKg > 0 ? "+" : ""}${deltaPct}%)</span>
                                 </div>
                                 <p class="text-zinc-300 leading-relaxed">
@@ -2706,7 +2801,7 @@
                 if (subEl) subEl.textContent = "Volume total (kg) ao longo do mês. Toque em um dia do calendário para comparar.";
 
                 if (monthSessions.length === 0) {
-                    box.innerHTML = `<div class="py-10 text-center text-xs text-zinc-500">Nenhum treino finalizado neste mês ainda. Conclua um treino na aba "Treinar Agora" para ver as 3 linhas de evolução.</div>`;
+                    box.innerHTML = `<div class="py-10 text-center text-xs text-zinc-500">Nenhum treino finalizado neste mês ainda. Conclua um treino na aba "Treinar Agora" para ver as linhas de evolução.</div>`;
                     return;
                 }
 
@@ -2740,7 +2835,7 @@
                 });
 
                 let linesSVG = "";
-                ["A", "B", "C"].forEach(sp => {
+                getAllSplitKeys().forEach(sp => {
                     const st = SERIES_STYLES[sp];
                     const spSessions = monthSessions.filter(s => s.split === sp);
                     if (spSessions.length === 0) return;
@@ -2851,8 +2946,7 @@
 
                         const dotsHTML = trained
                             ? `<div class="flex items-center justify-center gap-0.5">${daySplits.map(sp => {
-                                  const dotColor = sp === "A" ? "bg-emerald-500" : sp === "B" ? "bg-sky-400" : "bg-amber-400";
-                                  return `<span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>`;
+                                  return `<span class="w-1.5 h-1.5 rounded-full" style="background:${splitColor(sp)}"></span>`;
                               }).join("")}</div>`
                             : `<span class="text-[9px] leading-none opacity-30">•</span>`;
 
@@ -2860,6 +2954,16 @@
                         cell.innerHTML = `<span class="text-xs font-extrabold leading-none">${day}</span>${dotsHTML}`;
                         calGrid.appendChild(cell);
                     }
+                }
+
+                const legendKeys = getAllSplitKeys();
+                const calLegend = document.getElementById("calendar-legend");
+                if (calLegend) {
+                    calLegend.innerHTML = legendKeys.map(sp => `<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:${splitColor(sp)}"></span> Treino ${sp}</span>`).join("");
+                }
+                const chartLegend = document.getElementById("chart-legend");
+                if (chartLegend) {
+                    chartLegend.innerHTML = legendKeys.map(sp => `<span class="flex items-center gap-1.5" style="color:${splitColor(sp)}"><span class="w-3 h-1.5 rounded-full inline-block" style="background:${splitColor(sp)}"></span> Treino ${sp}</span>`).join("");
                 }
 
                 renderThreeLineEvolutionChart(year, month);
@@ -2893,11 +2997,8 @@
                                 month: "short"
                             });
 
-                            const badgeColor = sess.split === "A"
-                                ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-400"
-                                : sess.split === "B"
-                                ? "bg-sky-500/15 border-sky-500/40 text-sky-400"
-                                : "bg-amber-500/15 border-amber-500/40 text-amber-400";
+                            const bc = splitColor(sess.split);
+                            const badgeStyle = `color:${bc}; border-color:${bc}66; background:${bc}26`;
 
                             const rowsHTML = (sess.items || []).map(it => {
                                 if (it.type === "cardio") {
@@ -2925,7 +3026,7 @@
                             itemBox.innerHTML = `
                                 <div onclick="toggleHistorySession('${sess.id}')" class="p-3 flex items-center justify-between gap-2 cursor-pointer">
                                     <div class="flex items-center gap-2.5">
-                                        <span class="w-8 h-8 rounded-xl border font-black text-sm flex items-center justify-center ${badgeColor}">${sess.split}</span>
+                                        <span class="w-8 h-8 rounded-xl border font-black text-sm flex items-center justify-center" style="${badgeStyle}">${sess.split}</span>
                                         <div>
                                             <div class="text-xs font-extrabold text-white">Treino ${sess.split}</div>
                                             <div class="text-[11px] text-zinc-400 capitalize">${dateFmt} • ${(sess.items || []).length} itens${cardioTag}</div>
